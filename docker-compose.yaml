@@ -1,0 +1,19 @@
+services:
+
+  web-app:
+    build: .
+    ports:
+      - "5000:5000"
+    networks:
+      - backend
+    depends_on:
+      - redis-server
+    
+  redis-server:
+    image: "redis:alpine"
+    networks:
+      - backend
+    
+networks:
+  backend:
+    driver: bridge
